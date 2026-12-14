@@ -13,24 +13,18 @@ interface SeedEmployer {
 // Every slug below was checked against the live public job-board API and had
 // UAE openings at the time it was added.
 const SEED_EMPLOYERS: SeedEmployer[] = [
-  { name: "Careem", source: "greenhouse", slug: "careem" },
-  { name: "Tamara", source: "greenhouse", slug: "tamara" },
-  { name: "Binance", source: "greenhouse", slug: "binance" },
-  { name: "Bybit", source: "greenhouse", slug: "bybit" },
-  { name: "OKX", source: "greenhouse", slug: "okx" },
-  { name: "MongoDB", source: "greenhouse", slug: "mongodb" },
+  // BRASIL — validados contra as APIs públicas em 13/12/2026 (vagas BR/remoto confirmadas)
+  { name: "Coinbase", source: "greenhouse", slug: "coinbase" },
+  { name: "AgiBank", source: "greenhouse", slug: "agibank" },
+  { name: "QuintoAndar", source: "greenhouse", slug: "quintoandar" },
+  { name: "Stripe", source: "greenhouse", slug: "stripe" },
+  { name: "Cloudflare", source: "greenhouse", slug: "cloudflare" },
+  { name: "Nubank", source: "ashby", slug: "nubank" },
+  // Globais com remoto que também publica vagas LatAm
   { name: "GitLab", source: "greenhouse", slug: "gitlab" },
-  { name: "Scale AI", source: "greenhouse", slug: "scaleai" },
-  { name: "Deliveroo", source: "greenhouse", slug: "deliveroo" },
-  { name: "Thndr", source: "ashby", slug: "thndr" },
-  { name: "Aldar", source: "lever", slug: "aldar" },
-  { name: "Crypto.com", source: "lever", slug: "crypto" },
-  { name: "Palantir", source: "lever", slug: "palantir" },
-  { name: "Ziina", source: "ashby", slug: "ziina" },
-  { name: "Lean Technologies", source: "ashby", slug: "leantech" },
-  { name: "Airwallex", source: "ashby", slug: "airwallex" },
-  { name: "Snowflake", source: "ashby", slug: "snowflake" },
+  { name: "MongoDB", source: "greenhouse", slug: "mongodb" },
   { name: "OpenAI", source: "ashby", slug: "openai" },
+  { name: "Snowflake", source: "ashby", slug: "snowflake" },
 ];
 
 function careersUrl(source: JobSource, slug: string): string {

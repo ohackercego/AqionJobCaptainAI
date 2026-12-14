@@ -216,7 +216,7 @@ export function computeScore(reqs: Requirement[], flags: RubricFlags) {
 
 const RUBRIC_INSTRUCTIONS = `Method (follow exactly):
 1. Normalise the posting: title, seniority, location, arrangement, salary if stated. Ignore boilerplate (benefits, EEO text, company blurb).
-2. List the real requirements (at most 12). For each: a short canonical skill name (e.g. "Python", "B2B sales", "IFRS", "Arabic", "UAE driving licence", "5+ years experience"), the requirement in a few words, type "must" (required / must / essential) or "nice" (preferred / plus / bonus).
+2. List the real requirements (at most 12). For each: a short canonical skill name (e.g. "Python", "B2B sales", "IFRS", "Arabic", "driver licence", "5+ years experience"), the requirement in a few words, type "must" (required / must / essential) or "nice" (preferred / plus / bonus).
 3. Map evidence: for each requirement quote or closely paraphrase the CV, profile or answers-bank line that meets it, and set status "met", "partial" (related but weaker, or about one year short on experience) or "gap". Never infer a skill that is not written down. Allow plus or minus one year on experience requirements.
 4. Rubric flags: levelAbove = the required level is clearly above the candidate's; overqualified = role wants about 1 year or less and the candidate has 4+; matchesInterest = matches a target title or stated interest; conflicts = explicit clashes with the candidate's stated preferences (location, work mode, salary floor, excluded companies). Unknown means no conflict.`;
 
@@ -239,7 +239,7 @@ export async function scoreJob(
 ): Promise<MatchScore> {
   const out = await jsonCompletion<Record<string, unknown>>(
     SCORING_MODEL,
-    `${TRUTH_RULES}\nYou assess how well a candidate fits a job in the UAE, requirement by requirement. Only use text given in this message. Respond with JSON only.`,
+    `${TRUTH_RULES}\nYou assess how well a candidate fits a job in Brazil or remote for Brazil, requirement by requirement. Only use text given in this message. Respond with JSON only.`,
     `Candidate profile:
 ${profileBlock(user)}
 
@@ -359,7 +359,7 @@ export async function tailorForJob(
 ): Promise<Tailoring> {
   const out = await jsonCompletion<Record<string, unknown>>(
     WRITING_MODEL,
-    `${TRUTH_RULES}\nYou tailor CVs and write cover letters for UAE job applications. Plain, confident, specific English. No buzzwords, no emojis. Respond with JSON only.`,
+    `${TRUTH_RULES}\nYou tailor CVs and write cover letters for Brazil job applications. Plain, confident, specific English. No buzzwords, no emojis. Respond with JSON only.`,
     `Candidate profile:
 ${profileBlock(user)}
 
@@ -493,7 +493,7 @@ export async function prepareInterview(
 ): Promise<InterviewPrep> {
   const out = await jsonCompletion<Record<string, unknown>>(
     WRITING_MODEL,
-    `${TRUTH_RULES}\nYou are an interview coach for UAE job seekers. Respond with JSON only.`,
+    `${TRUTH_RULES}\nYou are an interview coach for Brazil job seekers. Respond with JSON only.`,
     `Candidate profile:
 ${profileBlock(user)}
 
@@ -654,7 +654,7 @@ Return:
 export async function reviewCv(user: User, cv: CvRow, demand: string[]): Promise<CvReview> {
   const out = await jsonCompletion<Record<string, unknown>>(
     WRITING_MODEL,
-    `${TRUTH_RULES}\nYou review CVs for UAE job seekers for clarity and applicant-tracking-system readiness. Respond with JSON only.`,
+    `${TRUTH_RULES}\nYou review CVs for Brazil job seekers for clarity and applicant-tracking-system readiness. Respond with JSON only.`,
     `Target titles: ${user.targetTitles.join(", ") || "not set"}
 
 CV:
